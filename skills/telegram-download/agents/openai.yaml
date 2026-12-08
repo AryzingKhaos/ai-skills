@@ -1,0 +1,3 @@
+interface:
+  display_name: "Telegram 附件下载"
+  short_description: "从单条 Telegram 消息静默保存附件，按指定账号操作并核对下载结果"

@@ -4,23 +4,19 @@
 set -e
 
 SRC="$HOME/code/ai-skills/skills"
-CLAUDE="$HOME/.claude/skills"
-CODEX="$HOME/.codex/skills"
+
+sync_skills() {
+  local target="$1"
+  shift
+  mkdir -p "$target"
+  rsync -av "$@" "$SRC/" "$target/"
+}
 
 echo "Syncing skills..."
 
-mkdir -p "$CLAUDE"
-mkdir -p "$CODEX"
-
-# Claude
-rsync -av \
-  "$SRC/" \
-  "$CLAUDE/"
-
-# Codex (增量同步，保留 .system)
-rsync -av \
-  --exclude ".system" \
-  "$SRC/" \
-  "$CODEX/"
+# 注释对应的调用即可跳过该 CLI。
+sync_skills "$HOME/.claude/skills"
+sync_skills "$HOME/.codex/skills" --exclude ".system"
+sync_skills "$HOME/.gemini/config/skills"
 
 echo "Done."
